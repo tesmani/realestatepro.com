@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RealEstatePro — Landing</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Smooth scroll + compensate for fixed nav */
+    html { scroll-behavior: smooth; }
+    section { scroll-margin-top: 96px; }
+    @media (max-width: 640px) { section { scroll-margin-top: 72px; } }
+  </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+  <!-- NAV -->
+  <nav id="navbar" class="fixed top-0 left-0 w-full bg-white shadow z-50">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center space-x-4">
+        <h1 id="site-title" class="text-xl font-bold text-blue-600">RealEstatePro</h1>
+      </div>
+
+      <div id="nav-links" class="hidden md:flex items-center space-x-6">
+        <a id="link-home" href="#home" class="text-gray-700 hover:text-blue-600">Home</a>
+        <a id="link-listings" href="#listings" class="text-gray-700 hover:text-blue-600">Listings</a>
+        <a id="link-agents" href="#agents" class="text-gray-700 hover:text-blue-600">Agents</a>
+        <a id="link-contact" href="#contact" class="text-gray-700 hover:text-blue-600">Contact</a>
+      </div>
+
+      <div class="md:hidden">
+        <button id="mobile-menu-btn" aria-controls="mobile-menu" aria-expanded="false" class="p-2 rounded focus:outline-none">☰</button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden px-4 pb-4 bg-white border-t">
+      <a id="m-link-home" href="#home" class="block py-2 text-gray-700">Home</a>
+      <a id="m-link-listings" href="#listings" class="block py-2 text-gray-700">Listings</a>
+      <a id="m-link-agents" href="#agents" class="block py-2 text-gray-700">Agents</a>
+      <a id="m-link-contact" href="#contact" class="block py-2 text-gray-700">Contact</a>
+    </div>
+  </nav>
+
+  <!-- HERO / HOME -->
+  <section id="home" class="relative bg-cover bg-center h-screen" style="background-image: url('https://images.unsplash.com/photo-1560185127-6ed189bf02f4?auto=format&fit=crop&w=1400&q=80');">
+    <div class="absolute inset-0 bg-black/50 flex items-center justify-center">
+      <div class="text-center text-white px-4 w-full max-w-4xl">
+        <h2 id="hero-title" class="text-4xl md:text-6xl font-bold mb-4">Find Your Dream Home</h2>
+        <p id="hero-subtitle" class="mb-6 text-lg md:text-xl">Modern, responsive real estate solutions for buyers and sellers.</p>
+
+        <!-- Search Bar (responsive) -->
+        <div id="search-bar" class="bg-white rounded-lg p-4 flex flex-col md:flex-row gap-3 shadow-lg">
+          <input id="search-location" aria-label="Search location" type="text" placeholder="Location" class="flex-1 px-3 py-2 border rounded text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500">
+
+          <input id="search-price" aria-label="Price range" type="text" placeholder="Price Range (e.g. 200000-500000)" class="flex-1 px-3 py-2 border rounded text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500">
+
+          <select id="search-type" aria-label="Property type" class="px-3 py-2 border rounded text-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <option value="">Any Type</option>
+            <option value="apartment">Apartment</option>
+            <option value="house">House</option>
+            <option value="villa">Villa</option>
+          </select>
+
+          <button id="search-btn" class="bg-blue-600 text-white px-6 py-2 rounded hover:bg-blue-700 transition">Search</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LISTINGS -->
+  <section id="listings" class="py-16 max-w-7xl mx-auto px-4">
+    <h3 class="text-3xl font-bold text-center mb-8">Featured Listings</h3>
+    <div id="listing-grid" class="grid gap-8 md:grid-cols-3">
+      <div id="listing-1" data-location="los angeles" data-price="850000" data-type="villa" class="bg-white rounded-lg shadow overflow-hidden">
+        <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=800&q=80" alt="Villa" class="w-full h-56 object-cover">
+        <div class="p-4">
+          <h4 class="font-bold">Luxury Villa</h4>
+          <p class="text-gray-600">$850,000 • Los Angeles</p>
+        </div>
+      </div>
+
+
+      <div id="listing-2" data-location="new york" data-price="420000" data-type="apartment" class="bg-white rounded-lg shadow overflow-hidden">
+        <img src="images/img1.jpg" alt="Apartment" class="w-full h-56 object-cover">
+        <div class="p-4">
+          <h4 class="font-bold">Modern Apartment</h4>
+          <p class="text-gray-600">$420,000 • New York</p>
+        </div>
+      </div>
+
+      <div id="listing-3" data-location="miami" data-price="300000" data-type="house" class="bg-white rounded-lg shadow overflow-hidden">
+        <img src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=800&q=80" alt="House" class="w-full h-56 object-cover">
+        <div class="p-4">
+          <h4 class="font-bold">Cozy House</h4>
+          <p class="text-gray-600">$300,000 • Miami</p>
+        </div>
+      </div>
+    </div>
+    <!--NEW APPARTMENT -->
+       <br>
+    <div id="listing-grid" class="grid gap-8 md:grid-cols-3">
+      <div id="listing-1" data-location="Coral Gables" data-price="850000" data-type="villa" class="bg-white rounded-lg shadow overflow-hidden">
+        <img src="images/img2.jpg" alt="Villa" class="w-full h-56 object-cover">
+        <div class="p-4">
+          <h4 class="font-bold">Luxury Apartment</h4>
+          <p class="text-gray-600">$900,000 • Coral Gables</p>
+        </div>
+      </div>
+
+
+      <div id="listing-2" data-location="Aventura" data-price="420000" data-type="apartment" class="bg-white rounded-lg shadow overflow-hidden">
+        <img src="images/img3.jpg" alt="Apartment" class="w-full h-56 object-cover">
+        <div class="p-4">
+          <h4 class="font-bold">Modern Building</h4>
+          <p class="text-gray-600">$550,000 • Aventura</p>
+        </div>
+      </div>
+
+      <div id="listing-3" data-location="Coconut Grove" data-price="300000" data-type="house" class="bg-white rounded-lg shadow overflow-hidden">
+        <img src="images/img4.jpg" alt="House" class="w-full h-56 object-cover">
+        <div class="p-4">
+          <h4 class="font-bold">Cozy House</h4>
+          <p class="text-gray-600">$400,000 • Coconut Grove</p>
+        </div>
+      </div>
+      
+<div id="listing-3" data-location="Florida City" data-price="300000" data-type="house" class="bg-white rounded-lg shadow overflow-hidden">
+        <img src="images/img5.jpg" alt="House" class="w-full h-56 object-cover">
+        <div class="p-4">
+          <h4 class="font-bold">Modern Building</h4>
+          <p class="text-gray-600">$350,000 • Florida City</p>
+        </div>
+      </div>
+
+      <div id="listing-3" data-location="Key Biscayne" data-price="300000" data-type="house" class="bg-white rounded-lg shadow overflow-hidden">
+        <img src="images/img6.jpg" alt="House" class="w-full h-56 object-cover">
+        <div class="p-4">
+          <h4 class="font-bold">Luxury Villa</h4>
+          <p class="text-gray-600">$400,000 • Key Biscayne</p>
+        </div>
+      </div>
+      <div id="listing-3" data-location="Pinecrest" data-price="300000" data-type="house" class="bg-white rounded-lg shadow overflow-hidden">
+        <img src="images/img7.jpg" alt="House" class="w-full h-56 object-cover">
+        <div class="p-4">
+          <h4 class="font-bold">Modern House</h4>
+          <p class="text-gray-600">$380,000 • Pinecrest</p>
+        </div>
+      </div>
+
+    <p id="no-results" class="mt-6 text-center text-gray-600 hidden">No listings match your search. Try a different filter.</p>
+  </section>
+
+  <!-- AGENTS -->
+  <section id="agents" class="py-16 bg-gray-50">
+    <div class="max-w-6xl mx-auto px-4">
+      <h3 class="text-3xl font-bold text-center mb-8">Meet Our Agents</h3>
+      <div class="grid gap-6 md:grid-cols-3">
+        <div id="agent-1" class="bg-white p-6 rounded-lg shadow text-center">
+          <img src="images/woman.jpg" alt="Agent 1" class="w-28 h-28 rounded-full mx-auto object-cover mb-4">
+          <h4 class="font-bold">Lola Adeyemi</h4>
+          <p class="text-gray-600">Top-selling agent • 10 years experience</p>
+          <div class="mt-4"><a href="#contact" class="text-blue-600">Contact</a></div>
+        </div>
+
+        <div id="agent-2" class="bg-white p-6 rounded-lg shadow text-center">
+          <img src="images/man.jpg" alt="Agent 2" class="w-28 h-28 rounded-full mx-auto object-cover mb-4">
+          <h4 class="font-bold">Clement Cyril</h4>
+          <p class="text-gray-600">Residential specialist</p>
+          <div class="mt-4"><a href="#contact" class="text-blue-600">Contact</a></div>
+        </div>
+
+        <div id="agent-3" class="bg-white p-6 rounded-lg shadow text-center">
+          <img src="images/man1.jpg" alt="Agent 3" class="w-28 h-28 rounded-full mx-auto object-cover mb-4">
+          <h4 class="font-bold">John Doe</h4>
+          <p class="text-gray-600">Commercial & investments</p>
+          <div class="mt-4"><a href="#contact" class="text-blue-600">Contact</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="py-12">
+    <div class="max-w-4xl mx-auto px-4 bg-white p-6 rounded-lg shadow">
+      <h3 class="text-2xl font-bold mb-4">Get in touch</h3>
+      <form id="contact-form" class="grid gap-3 md:grid-cols-2">
+        <input id="c-name" type="text" placeholder="Your name" class="border rounded px-3 py-2">
+        <input id="c-email" type="email" placeholder="Your email" class="border rounded px-3 py-2">
+        <input id="c-phone" type="text" placeholder="Phone (optional)" class="border rounded px-3 py-2">
+        <select id="c-topic" class="border rounded px-3 py-2">
+          <option>General inquiry</option>
+          <option>Buy a property</option>
+          <option>Sell a property</option>
+        </select>
+        <textarea id="c-message" placeholder="Message" class="md:col-span-2 border rounded px-3 py-2"></textarea>
+        <button type="submit" class="md:col-span-2 bg-blue-600 text-white px-6 py-2 rounded">Send message</button>
+      </form>
+    </div>
+  </section>
+
+  <footer class="bg-gray-800 text-white py-6 text-center">
+    <a href="https://bravotee-d-programmer-t6sf.vercel.app/"><p>&copy; 2025 bravotee_d_programmer. All rights reserved.</p></a>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      // mobile menu toggle
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      mobileBtn && mobileBtn.addEventListener('click', () => {
+        const expanded = mobileBtn.getAttribute('aria-expanded') === 'true';
+        mobileBtn.setAttribute('aria-expanded', String(!expanded));
+        mobileMenu.classList.toggle('hidden');
+      });
+
+      // close mobile menu when a mobile link is clicked
+      ['m-link-home','m-link-listings','m-link-agents','m-link-contact'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+      });
+
+      // SEARCH / FILTER
+      const searchBtn = document.getElementById('search-btn');
+      const locationInput = document.getElementById('search-location');
+      const priceInput = document.getElementById('search-price');
+      const typeSelect = document.getElementById('search-type');
+      const listings = Array.from(document.querySelectorAll('#listing-grid > div'));
+      const noResults = document.getElementById('no-results');
+
+      function parsePriceRange(range) {
+        let min = 0, max = Infinity;
+        if (!range) return { min, max };
+        if (range.includes('-')) {
+          const parts = range.split('-').map(s => parseInt(s.replace(/[^0-9]/g, ''), 10) || 0);
+          min = parts[0] || 0; max = parts[1] || Infinity;
+        } else {
+          const val = parseInt(range.replace(/[^0-9]/g, ''), 10);
+          if (!isNaN(val)) { min = 0; max = val; }
+        }
+        return { min, max };
+      }
+
+      function filterListings() {
+        const location = (locationInput.value || '').toLowerCase().trim();
+        const type = (typeSelect.value || '').toLowerCase().trim();
+        const { min, max } = parsePriceRange(priceInput.value || '');
+
+        let visibleCount = 0;
+        listings.forEach(item => {
+          const itemLoc = (item.getAttribute('data-location') || '').toLowerCase();
+          const itemType = (item.getAttribute('data-type') || '').toLowerCase();
+          const itemPrice = parseInt(item.getAttribute('data-price'), 10) || 0;
+
+          let ok = true;
+          if (location && !itemLoc.includes(location)) ok = false;
+          if (type && type !== '' && itemType !== type) ok = false;
+          if (!(itemPrice >= min && itemPrice <= max)) ok = false;
+
+          if (ok) { item.style.display = 'block'; visibleCount++; } else { item.style.display = 'none'; }
+        });
+
+        noResults.classList.toggle('hidden', visibleCount > 0);
+      }
+
+      searchBtn && searchBtn.addEventListener('click', filterListings);
+
+      // allow Enter key to trigger search when inside inputs
+      [locationInput, priceInput, typeSelect].forEach(el => {
+        if (!el) return;
+        el.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') { e.preventDefault(); filterListings(); }
+        });
+      });
+
+      // NAV HIGHLIGHT (IntersectionObserver)
+      const sections = ['home','listings','agents','contact'].map(id => document.getElementById(id)).filter(Boolean);
+      const navLinks = {
+        home: document.getElementById('link-home'),
+        listings: document.getElementById('link-listings'),
+        agents: document.getElementById('link-agents'),
+        contact: document.getElementById('link-contact')
+      };
+
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              const id = entry.target.id;
+              Object.keys(navLinks).forEach(k => {
+                const link = navLinks[k];
+                if (!link) return;
+                if (k === id) { link.classList.add('text-blue-600','font-semibold'); link.classList.remove('text-gray-700'); }
+                else { link.classList.remove('text-blue-600','font-semibold'); link.classList.add('text-gray-700'); }
+              });
+            }
+          });
+        }, { threshold: 0.5 });
+
+        sections.forEach(s => observer.observe(s));
+      }
+
+      // contact form simple handler (no backend) - show quick confirmation
+      const contactForm = document.getElementById('contact-form');
+      if (contactForm) {
+        contactForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          alert('Thanks — message simulated (no backend configured).');
+          contactForm.reset();
+        });
+      }
+    });
+  </script>
+</body>
+</html>
